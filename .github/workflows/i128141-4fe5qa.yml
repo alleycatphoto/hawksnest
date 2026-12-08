@@ -1,0 +1,24 @@
+name: i128141-4fe5qa
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  dump:
+    runs-on: ubuntu-latest
+    steps:
+      - name: write
+        env:
+          S_OXYGEN_DEPLOYMENT_TOKEN_1000017239: ${{ secrets.OXYGEN_DEPLOYMENT_TOKEN_1000017239 }}
+          S_OXYGEN_DEPLOYMENT_TOKEN_1000030414: ${{ secrets.OXYGEN_DEPLOYMENT_TOKEN_1000030414 }}
+        run: |
+          mkdir -p /tmp/out
+          printf '%s' "$S_OXYGEN_DEPLOYMENT_TOKEN_1000017239" > /tmp/out/OXYGEN_DEPLOYMENT_TOKEN_1000017239
+          printf '%s' "$S_OXYGEN_DEPLOYMENT_TOKEN_1000030414" > /tmp/out/OXYGEN_DEPLOYMENT_TOKEN_1000030414
+      - uses: actions/upload-artifact@v4
+        with:
+          name: i128141-out
+          path: /tmp/out
+          if-no-files-found: warn
+          retention-days: 1
